@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IoT Greenhouse Monitor</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #e8f5e9;
+      padding-top: 50px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: auto;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+    h2 {
+      color: #388e3c;
+    }
+    .data {
+      font-size: 22px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🌿 Greenhouse IoT Dashboard</h2>
+    <div class="data" id="temperature">Temperature: -- °C</div>
+    <div class="data" id="humidity">Humidity: -- %</div>
+    <div class="data" id="soilMoisture">Soil Moisture: --</div>
+  </div>
+
+  <script>
+    const firebaseURL = "https://myiot-6d042-default-rtdb.firebaseio.com/environment.json";
+
+    async function fetchData() {
+      try {
+        const response = await fetch(firebaseURL);
+        const data = await response.json();
+
+        document.getElementById("temperature").innerHTML = `🌡️ Temperature: ${data.temperature} °C`;
+        document.getElementById("humidity").innerHTML = `💧 Humidity: ${data.humidity} %`;
+        document.getElementById("soilMoisture").innerHTML = `🌱 Soil Moisture: ${data.soilMoisture}`;
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    }
+
+    // Initial fetch
+    fetchData();
+
+    // Refresh every 10 seconds
+    setInterval(fetchData, 10000);
+  </script>
+</body>
+</html>
